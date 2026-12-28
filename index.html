@@ -150,4 +150,36 @@ a{color:#7a1424}a:hover{color:#4d0a15}
 <span class="petal" style="left: 69%; background: #e8890c; animation-duration: 11s; animation-duration: calc(11s * 2); animation-delay: -6s"></span>
 <span class="petal" style="left: 79%; background: #e9798c; animation-duration: 17s; animation-duration: calc(17s * 2); animation-delay: -3s"></span>
 <span class="petal" style="left: 88%; background: #d6455d; animation-duration: 12s; animation-duration: calc(12s * 2); animation-delay: -10s"></span>
-<span class="petal" style="left: 95%; background: #f4b41a; animation-duration: 14s; animatio
+<span class="petal" style="left: 95%; background: #f4b41a; animation-duration: 14s; animation-duration: calc(14s * 2); animation-delay: -5s"></span>
+</div>
+</div>
+</main>
+</div>
+<script>
+const song = document.getElementById('song');
+const events = ['click', 'touchend', 'keydown'];
+const btn = document.getElementById('music');
+const show = () => {
+  btn.classList.toggle('on', !song.paused);
+  btn.setAttribute('aria-label', song.paused ? 'Play music' : 'Stop music');
+};
+song.addEventListener('play', show);
+song.addEventListener('pause', show);
+btn.addEventListener('click', () => {
+  events.forEach(e => document.removeEventListener(e, start));
+  if (song.paused) song.play().catch(() => {}); else song.pause();
+});
+const start = e => !(e && btn.contains(e.target)) && song.play()
+  .then(() => events.forEach(e => document.removeEventListener(e, start)))
+  .catch(() => {});
+events.forEach(e => document.addEventListener(e, start));
+start();
+// stop when the guest leaves the page, resume on return
+let resume = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resume = !song.paused; song.pause(); }
+  else if (resume) start();
+});
+</script>
+</body>
+</html>
